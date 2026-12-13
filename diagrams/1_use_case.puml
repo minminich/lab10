@@ -1,0 +1,28 @@
+@startuml
+left to right direction
+actor "Администратор" as A
+rectangle "Университетская информационная система" {
+  usecase "Добавить факультет\n(с деканом и первой кафедрой)" as U1
+  usecase "Добавить кафедру" as U2
+  usecase "Принять сотрудника" as E
+  usecase "Принять административного\nсотрудника" as U3
+  usecase "Принять научного\nсотрудника" as U4
+  usecase "Принять преподавателя" as U6
+  usecase "Добавить курс" as U5
+  usecase "Назначить курс\nпреподавателю" as U7
+  usecase "Добавить проект" as U8
+  usecase "Записать участие\nв проекте" as U9
+  usecase "Посмотреть информацию\nоб университете" as U10
+}
+A -- U1
+A -- U2
+A -- E
+A -- U5
+A -- U7
+A -- U8
+A -- U9
+A -- U10
+E <|-- U3
+E <|-- U4
+E <|-- U6
+@enduml

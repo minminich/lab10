@@ -1,0 +1,87 @@
+@startuml
+skinparam classAttributeIconSize 0
+title Диаграмма классов (проектная)
+class University {
+  +addEmployee(e)
+  +addFaculty(name, deanSsNo, instituteName, address)
+  +addCourse(c)
+  +addProject(p)
+  +findEmployee(ssNo)
+  +findFaculty(name)
+  +findInstitute(name)
+  +findCourse(id)
+  +findProject(name)
+  +getInfo()
+}
+abstract class Employee {
+  -{static} counter : int
+  -ssNo : int
+  -name : String
+  -email : String
+  +{static} getCounter()
+  +getSsNo()
+  +getName()
+  +getInfo()
+}
+class AdministrativeEmployee
+class ResearchAssociate {
+  -fieldOfStudy : String
+  +attachTo(institute)
+  +joinProject(project, hours)
+  +getInfo()
+}
+class Lecturer {
+  +teach(course)
+  +getInfo()
+}
+class Faculty {
+  -name : String
+  +addInstitute(instituteName, address)
+  +findInstitute(instituteName)
+  +getName()
+  +getDean()
+  +getInfo()
+}
+class Institute {
+  -name : String
+  -address : String
+  +getName()
+  +addMember(r)
+  +getInfo()
+}
+class Course {
+  -id : int
+  -name : String
+  -hours : float
+  +getId()
+  +getName()
+  +addLecturer(lecturer)
+  +getInfo()
+}
+class Project {
+  -name : String
+  -start : LocalDate
+  -end : LocalDate
+  +getName()
+  +addParticipation(p)
+  +getInfo()
+}
+class Participation {
+  -hours : int
+  +getProject()
+  +getInfo()
+}
+Employee <|-- AdministrativeEmployee
+Employee <|-- ResearchAssociate
+ResearchAssociate <|-- Lecturer
+University o-- "*" Faculty
+University o-- "*" Employee
+University o-- "*" Course
+University o-- "*" Project
+Employee "1 dean" -- "0..1" Faculty : leads >
+Faculty "1" *-- "1..*" Institute
+Institute "1..*" o-- "*" ResearchAssociate
+Lecturer "*" -- "1..*" Course : teaches >
+ResearchAssociate "*" -- "*" Project
+(ResearchAssociate, Project) .. Participation
+@enduml

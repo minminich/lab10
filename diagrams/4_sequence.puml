@@ -1,0 +1,25 @@
+@startuml
+title Прецедент «Записать участие в проекте»
+actor "Администратор" as A
+participant ":Main" as M
+participant ":University" as U
+participant "researcher:\nResearchAssociate" as R
+participant "p:Project" as P
+A -> M : команда 9, соц. код
+M -> U : findEmployee(ssNo)
+U --> M : researcher
+A -> M : название проекта
+M -> U : findProject(name)
+U --> M : p
+A -> M : количество часов
+M -> R : joinProject(p, hours)
+participant "old:\nParticipation" as O
+loop для каждого имеющегося участия
+  R -> O : getProject()
+  O --> R : проект
+end
+create "participation:\nParticipation" as X
+R -> X : <<create>> Participation(this, p, hours)
+R -> P : addParticipation(participation)
+M --> A : «Участие записано»
+@enduml

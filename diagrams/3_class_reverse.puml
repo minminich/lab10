@@ -1,0 +1,129 @@
+@startuml
+skinparam classAttributeIconSize 0
+title Обратный инжиниринг (построено по коду)
+class AdministrativeEmployee {
+  +AdministrativeEmployee(int, String, String)
+}
+class Course {
+  -id : int
+  -name : String
+  -hours : float
+  -lecturers : List<Lecturer>
+  +Course(int, String, float)
+  +addLecturer(Lecturer) : void
+  +getId() : int
+  +getInfo() : String
+  +getName() : String
+}
+abstract class Employee {
+  {static} -counter : int
+  -ssNo : int
+  -name : String
+  -email : String
+  #Employee(int, String, String)
+  {static} +getCounter() : int
+  +getInfo() : String
+  +getName() : String
+  +getSsNo() : int
+}
+class Faculty {
+  -name : String
+  -dean : Employee
+  -institutes : List<Institute>
+  +Faculty(String, Employee, String, String)
+  +addInstitute(String, String) : Institute
+  +findInstitute(String) : Institute
+  +getDean() : Employee
+  +getInfo() : String
+  +getName() : String
+}
+class Institute {
+  -name : String
+  -address : String
+  -members : List<ResearchAssociate>
+  +Institute(String, String)
+  +addMember(ResearchAssociate) : void
+  +getInfo() : String
+  +getName() : String
+}
+class Lecturer {
+  -courses : List<Course>
+  +Lecturer(int, String, String, String, Institute, Course)
+  +getInfo() : String
+  +teach(Course) : void
+}
+class Main {
+  {static} -in : Scanner
+  {static} -university : University
+  {static} -echo : boolean
+  +Main()
+  {static} -found(T, String) : T
+  {static} -hire(boolean) : void
+  {static} +main(String[]) : void
+  {static} -read(String) : String
+  {static} -readInt(String) : int
+  {static} -run(String) : void
+}
+class Participation {
+  -researcher : ResearchAssociate
+  -project : Project
+  -hours : int
+  +Participation(ResearchAssociate, Project, int)
+  +getInfo() : String
+  +getProject() : Project
+}
+class Project {
+  -name : String
+  -start : LocalDate
+  -end : LocalDate
+  -participations : List<Participation>
+  +Project(String, LocalDate, LocalDate)
+  +addParticipation(Participation) : void
+  +getInfo() : String
+  +getName() : String
+}
+class ResearchAssociate {
+  -fieldOfStudy : String
+  -institutes : List<Institute>
+  -participations : List<Participation>
+  +ResearchAssociate(int, String, String, String, Institute)
+  +attachTo(Institute) : void
+  +getInfo() : String
+  +joinProject(Project, int) : void
+}
+class University {
+  -faculties : List<Faculty>
+  -employees : List<Employee>
+  -courses : List<Course>
+  -projects : List<Project>
+  +University()
+  +addCourse(Course) : void
+  +addEmployee(Employee) : void
+  +addFaculty(String, int, String, String) : void
+  +addProject(Project) : void
+  +findCourse(int) : Course
+  +findEmployee(int) : Employee
+  +findFaculty(String) : Faculty
+  +findInstitute(String) : Institute
+  +findProject(String) : Project
+  +getInfo() : String
+}
+Employee <|-- AdministrativeEmployee
+Course --> "*" Lecturer : lecturers
+Faculty --> "1" Employee : dean
+Faculty --> "*" Institute : institutes
+Institute --> "*" ResearchAssociate : members
+Lecturer --> "*" Course : courses
+ResearchAssociate <|-- Lecturer
+Main --> "1" University : university
+Participation --> "1" ResearchAssociate : researcher
+Participation --> "1" Project : project
+Project --> "*" Participation : participations
+ResearchAssociate --> "*" Institute : institutes
+ResearchAssociate --> "*" Participation : participations
+Employee <|-- ResearchAssociate
+University --> "*" Faculty : faculties
+University --> "*" Employee : employees
+University --> "*" Course : courses
+University --> "*" Project : projects
+@enduml
